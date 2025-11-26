@@ -75,21 +75,40 @@ function StudentDashboard() {
         setRoomData(prev => ({ ...prev, tips: generateTips(prev.score) }))
     }, [roomData.score])
 
-    const handleVibeCheckSubmit = (formData) => {
+    const handleVibeCheckSubmit = async (formData) => {
         console.log('Vibe check submitted:', formData)
 
-        // Simulate score update
-        const newScore = Math.max(15, roomData.score - 5)
-        setRoomData(prev => ({
-            ...prev,
-            score: newScore,
-            history: [...prev.history.slice(-6), newScore]
-        }))
+        try {
+            const response = await fetch('http://localhost:3000/api/student/vibe-check', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData)
+            })
 
-        setSubmitted(true)
-        setShowForm(false)
+            const data = await response.json()
 
-        setTimeout(() => setSubmitted(false), 3000)
+            if (data.success) {
+                // Update local score with new risk score from server
+                const newScore = data.newRiskScore || roomData.score
+                setRoomData(prev => ({
+                    ...prev,
+                    score: newScore,
+                    history: [...prev.history.slice(-6), newScore]
+                }))
+
+                setSubmitted(true)
+                setShowForm(false)
+
+                setTimeout(() => setSubmitted(false), 3000)
+            } else {
+                alert('Failed to submit vibe check: ' + (data.error || 'Unknown error'))
+            }
+        } catch (error) {
+            console.error('Error submitting vibe check:', error)
+            alert('Failed to submit vibe check. Please try again.')
+        }
     }
 
     const handleLogout = () => {

@@ -11,9 +11,11 @@
 
 ### Key Features
 
-- **📝 Weekly Vibe Checks** - Anonymous 2-minute surveys for students
+- **📝 Weekly Vibe Checks** - Track student feedback with user attribution
 - **🎯 Conflict Risk Scores** - AI-calculated harmony scores (0-100%)
 - **📊 Admin Dashboard** - Real-time monitoring with heatmaps & trends
+- **👤 User Management** - View and manage submissions by user
+- **🗑️ Record Deletion** - Remove records when students leave
 - **💡 Smart Tips** - Personalized peace suggestions
 - **🔮 Predictive Analytics** - Pattern detection & trend analysis
 
@@ -23,68 +25,106 @@
 
 - Node.js 18+ installed
 - npm or yarn package manager
+- Git (for cloning the repository)
 
 ### Installation
 
-1. **Clone or navigate to the project**
+1. **Clone the Repository**
 ```bash
-cd d:\Work\Projects\Roomify
+git clone https://github.com/YOUR_USERNAME/Roomify.git
+cd Roomify
 ```
 
-2. **Install Frontend Dependencies**
+> **Note**: Replace `YOUR_USERNAME` with your actual GitHub username. If you haven't pushed to GitHub yet, you can skip this step and use your local directory.
+
+**Alternative - If already downloaded:**
 ```bash
-cd frontend
+cd path/to/Roomify
+# Example: cd d:\Work\Projects\Roomify
+```
+
+2. **Install Backend Dependencies**
+```bash
+cd backend
 npm install
 ```
 
-3. **Install Backend Dependencies**
+3. **Install Frontend Dependencies**
 ```bash
-cd ../backend
+cd ../frontend
 npm install
 ```
 
 ### Running the Application
 
-**Option 1: Run Both Servers Simultaneously (Recommended)**
+> **Note**: For Windows PowerShell users with execution policy restrictions, use the alternative commands shown below.
 
-Terminal 1 - Backend:
+**Backend Server:**
+
+Open a terminal and run:
 ```bash
 cd backend
-npm run dev
+node server.js
 ```
 
-Terminal 2 - Frontend:
+You should see:
+```
+🚀 Roomify API running on http://localhost:3000
+📊 Demo data loaded with 15 rooms
+```
+
+**Frontend Server:**
+
+Open a second terminal and run:
 ```bash
 cd frontend
-npm run dev
+npx vite
+# Or if npx doesn't work on Windows:
+.\node_modules\.bin\vite.cmd
 ```
 
-**Option 2: Use Separate Commands**
-- Backend: `cd backend && npm start`
-- Frontend: `cd frontend && npm run dev`
+You should see:
+```
+VITE ready in XXX ms
+➜  Local: http://localhost:5173/
+```
 
 ### Access the Application
 
 - **Frontend**: http://localhost:5173
 - **Backend API**: http://localhost:3000
-- **API Health**: http://localhost:3000/api/health
+- **API Health Check**: http://localhost:3000/api/health
+
+### Login Credentials
+
+**Student Login:**
+- Username: Any name (e.g., "john_doe")
+- Room Number: Any room from 301-315
+
+**Admin Login:**
+- Username: "admin"
+- Password: Any value
 
 ## 📖 User Guide
 
 ### For Students
 
-1. Navigate to **Student Portal**
+1. Navigate to **Student Portal** and login
 2. View your **Room Harmony Score** (color-coded: 🟢 Low • 🟡 Medium • 🔴 High Risk)
-3. Fill the **Weekly Vibe Check** form (completely anonymous)
+3. Fill the **Weekly Vibe Check** form
 4. Receive **personalized peace tips** based on detected issues
+
+> **Note**: Vibe check submissions are tracked with your username. Admins can view who submitted what.
 
 ### For Admins
 
-1. Navigate to **Admin Dashboard**
+1. Navigate to **Admin Dashboard** and login
 2. Monitor all rooms via the **Risk Heatmap**
 3. Review **high-risk alerts** for rooms needing intervention
-4. Analyze **conflict trends** over time
-5. Use **AI recommendations** to prevent escalations
+4. Click on **"All Submissions"** tab to view all vibe checks with usernames
+5. **Delete individual submissions** or **remove all records for a user** (e.g., when they leave)
+6. Analyze **conflict trends** over time
+7. Use **AI recommendations** to prevent escalations
 
 ## 🏗️ Architecture
 
@@ -148,6 +188,9 @@ Roomify/
 | GET | `/api/admin/dashboard` | Get overview stats |
 | GET | `/api/admin/rooms` | Get all rooms |
 | GET | `/api/admin/alerts` | Get high-risk alerts |
+| GET | `/api/admin/submissions` | Get all vibe checks with usernames |
+| DELETE | `/api/admin/submissions/:id` | Delete a specific submission |
+| DELETE | `/api/admin/users/:username` | Delete all records for a user |
 | POST | `/api/admin/intervene` | Send intervention message |
 | GET | `/api/admin/trends` | Get weekly trends |
 
